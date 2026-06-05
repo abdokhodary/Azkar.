@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أذكار المسلم</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Tahoma, Geneva, sans-serif;
+    background:#0f172a;
+    color:white;
+    position: relative;
+}
+
+/* سطر الحقوق المزخرف والواضح في الأعلى */
+.credits {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    font-size: 15px; 
+    font-weight: 800; 
+    color: #34d399; 
+    font-family: 'Georgia', serif; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); 
+    letter-spacing: 1px; 
+    direction: ltr; 
+}
+
+header{
+    background:#14532d;
+    padding:35px 20px 20px 20px; 
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.tabs{
+    display:flex;
+    background:#1e293b;
+}
+
+.tab{
+    flex:1;
+    padding:12px;
+    text-align:center;
+    cursor:pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.tab.active{
+    background:#22c55e;
+}
+
+.container{
+    padding:15px;
+    max-width:800px;
+    margin:auto;
+}
+
+.card{
+    background:#111827;
+    margin:15px 0;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.4);
+    transition: opacity 0.3s;
+}
+
+.zekr{
+    font-size:18px; 
+    line-height:2;
+    white-space:pre-line;
+}
+
+.desc{
+    font-size:14px;
+    color:#cbd5e1;
+    margin-top:10px;
+}
+
+.counter{
+    font-size:40px;
+    text-align:center;
+    color:#facc15;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+    touch-action: manipulation; 
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:active{
+    transform:scale(0.95); 
+}
+
+button:disabled {
+    background: #4b5563;
+    cursor: not-allowed;
+}
+
+.done{
+    opacity:0.6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- عنصر الصوت المستدعى من مجلد www بجانب هذا الملف مباشرة -->
+<audio id="clickSound" src="click.mp3.mp4" preload="auto"></audio>
+
+<!-- سطر الحقوق -->
+<div class="credits">Created by Abdallah Mahmoud Khodary</div>
+
+<header>🌙 أذكار المسلم</header>
+
+<div class="tabs">
+<div class="tab active" onclick="show('morning', event)">☀️ الصباح</div>
+<div class="tab" onclick="show('evening', event)">🌙 المساء</div>
+<div class="tab" onclick="show('absolute', event)">📿 مطلقة</div> 
+</div>
+
+<div class="container" id="content"></div>
+
+<script>
+
+const data = {
+
+/* ========== الصباح ========== */
+morning:[
+{
+text:`آية الكرسي
+ اللَّهُ لا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لا تَأْخُذُهُ سِنَةٌ وَلا نَوْمٌ لَهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ (البقرة 255)`,
+desc:"مرة واحدة",
+count:1
+},
+{
+text:`سورة الإخلاص، والفلق، والناس`,
+desc:"3 مرات",
+count:3
+},
+{
+text:`أصبحنا وأصبح الملك لله والحمد لله لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير رب أسألك خير ما في هذا اليوم وخير ما بعده وأعوذ بك من شر ما في هذا اليوم وشر ما بعده رب أعوذ بك من الكسل وسوء الكبر رب أعوذ بك من عذاب النار وعذاب القبر`,
+desc:"دعاء الصباح",
+count:1
+},
+{
+text:`اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت أعوذ بك من شر ما صنعت أبوء لك بنعمتك علي وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت`,
+desc:"سيد الاستغفار",
+count:1
+},
+{
+text:`رضيت بالله ربًا وبالإسلام دينًا وبسيدنا محمد صلى الله عليه وسلم نبيا ورسولا`,
+desc:"3 مرات",
+count:3
+},
+{
+text:`بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم`,
+desc:"3 مرات",
+count:3
+},
+{
+text:`حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم`,
+desc:"7 مرات",
+count:7
+},
+{
+text:`سبحان الله وبحمده`,
+desc:"100 مرة",
+count:100
+}
+],
+
+/* ========== المساء ========== */
+evening:[
+{
+text:`آية الكرسي
+ اللَّهُ لا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لا تَأْخُذُهُ سِنَةٌ وَلا نَوْمٌ لَهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ (البقرة 255)`,
+desc:"مرة واحدة",
+count:1
+},
+{
+text:`سورة الإخلاص، والفلق، والناس`,
+desc:"3 مرات",
+count:3
+},
+{
+text:`أَمْسَيْـنا وَأَمْسـى المـلكُ لله وَالحَمدُ لله ، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُـلكُ ولهُ الحَمْـد، وهُوَ على كلّ شَيءٍ قدير ، رَبِّ أسْـأَلُـكَ خَـيرَ ما في هـذهِ اللَّـيْلَةِ وَخَـيرَ ما بَعْـدَهـا ، وَأَعـوذُ بِكَ مِنْ شَـرِّ ما في هـذهِ اللَّـيْلةِ وَشَرِّ ما بَعْـدَهـا ، رَبِّ أَعـوذُبِكَ مِنَ الْكَسَـلِ وَسـوءِ الْكِـبَر ، رَبِّ أَعـوذُ بِكَ مِنْ عَـذابٍ في النّـارِ وَعَـذابٍ في القَـبْر.`,
+desc:"دعاء المساء",
+count:1
+},
+{
+text:`اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك النشور`,
+desc:"دعاء المساء",
+count:1
+},
+{
+text:`اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت أعوذ بك من شر ما صنعت أبوء لك بنعمتك علي وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت`,
+desc:"سيد الاستغفار",
+count:1
+},
+{
+text:`رضيت بالله ربًا وبالإسلام دينًا وبسيدنا محمد صلى الله عليه وسلم نبيا ورسولا`,
+desc:"3 مرات",
+count:3
+},
+{
+text:`حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم`,
+desc:"7 مرات",
+count:7
+},
+{
+text:`سبحان الله وبحمده`,
+desc:"100 مرة",
+count:100
+}
+],
+
+/* ========== أذكار مطلقة ========== */
+absolute:[ 
+{
+text:`اللهم صل وسلم وبارك على نبينا محمد`,
+desc:"100 مرة",
+count:100
+},
+{
+text:`سبحان الله`,
+desc:"100 مرة",
+count:100
+},
+{
+text:`الحمد لله`,
+desc:"100 مرة",
+count:100
+},
+{
+text:`لا إله إلا الله`,
+desc:"100 مرة",
+count:100
+},
+{
+text:`الله أكبر`,
+desc:"100 مرة",
+count:100
+},
+{
+text:`أستغفر الله وأتوب إليه`,
+desc:"100 مرة",
+count:100
+},
+{
+text:`لا حول ولا قوة إلا بالله`,
+desc:"كنز من كنوز الجنة",
+count:100
+}
+]
+
+};
+
+let current = "morning";
+
+let state = {
+morning: data.morning.map(()=>0),
+evening: data.evening.map(()=>0),
+absolute: data.absolute.map(()=>0)
+};
+
+function show(type, event){
+current = type;
+
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+if(event && event.currentTarget) {
+    event.currentTarget.classList.add("active");
+}
+
+render();
+}
+
+function render(){
+let html = "";
+
+data[current].forEach((z, i)=>{
+    let done = state[current][i] >= z.count;
+
+    html += `
+    <div class="card ${done ? 'done' : ''}">
+        <div class="zekr">${z.text}</div>
+        <div class="desc">${z.desc}</div>
+        <div class="counter">${state[current][i]} / ${z.count}</div>
+        <button onclick="count(${i})" ${done ? 'disabled' : ''}>
+            ${done ? '✅ تم بحمد الله' : '📿 تسبيح'}
+        </button>
+    </div>
+    `;
+});
+
+document.getElementById("content").innerHTML = html;
+}
+
+function count(i){
+if(state[current][i] < data[current][i].count){
+    state[current][i]++;
+    
+    // 1. منطق تشغيل الصوت التفاعلي فورياً
+    const sound = document.getElementById('clickSound');
+    if (sound) {
+        sound.currentTime = 0; // إعادة الصوت من البداية ليعمل مع الضغطات السريعة جداً
+        sound.play().catch(function(error) {
+            console.log("تنبيه المتصفح: تفاعل مع الشاشة لتفعيل الصوت");
+        });
+    }
+
+    // 2. منطق الاهتزاز (Vibration)
+    if (window.navigator && window.navigator.vibrate) {
+        window.navigator.vibrate(60); 
+    }
+    
+    render(); 
+}
+}
+
+render();
+
+</script>
+
+</body>
+</html>
